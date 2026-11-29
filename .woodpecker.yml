@@ -1,0 +1,15 @@
+steps:
+  - name: build-cv
+    image: debian:bookworm-slim
+    commands:
+      - apt-get update
+      - apt-get install -y --no-install-recommends make latexmk texlive-latex-extra lmodern poppler-utils
+      - make pdf
+      - test -s dist/cv.pdf
+      - pdfinfo dist/cv.pdf
+      - pdftotext dist/cv.pdf dist/cv.txt
+      - grep -F 'Hello, World!' dist/cv.txt
+
+when:
+  - event: [push, manual]
+    branch: main
