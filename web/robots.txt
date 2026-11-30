@@ -1,0 +1,6 @@
+# Allow search engines to crawl public content
+User-agent: *
+Allow: /
+
+# Sitemap location for indexing
+Sitemap: https://oldayr.com/sitemap.xml
