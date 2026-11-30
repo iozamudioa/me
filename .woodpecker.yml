@@ -10,6 +10,41 @@ steps:
       - pdftotext dist/cv.pdf dist/cv.txt
       - grep -F 'Hello, World!' dist/cv.txt
 
+  - name: publish-me
+    image: docker:cli
+    environment:
+      NEXUS_USERNAME:
+        from_secret: nexus_username
+      NEXUS_PASSWORD:
+        from_secret: nexus_password
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - echo "$NEXUS_PASSWORD" | docker login registry.ioza.dev -u "$NEXUS_USERNAME" --password-stdin
+      - docker build -t registry.ioza.dev/personal/me:latest .
+      - docker run --rm registry.ioza.dev/personal/me:latest nginx -t
+      - docker push registry.ioza.dev/personal/me:latest
+
+  - name: deploy-me
+    image: docker:cli
+    environment:
+      NEXUS_USERNAME:
+        from_secret: nexus_username
+      NEXUS_PASSWORD:
+        from_secret: nexus_password
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/iozamudioa/docker/oldayr:/home/iozamudioa/docker/oldayr
+    commands:
+      - echo "$NEXUS_PASSWORD" | docker login registry.ioza.dev -u "$NEXUS_USERNAME" --password-stdin
+      - cd /home/iozamudioa/docker/oldayr
+      - docker compose config --images | grep -Fx registry.ioza.dev/personal/me:latest
+      - docker compose pull nginx
+      - docker compose up -d --force-recreate --no-deps nginx
+      - docker compose exec -T nginx nginx -t
+      - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/cv.pdf
+      - docker compose ps nginx
+
 when:
   - event: [push, manual]
     branch: main
