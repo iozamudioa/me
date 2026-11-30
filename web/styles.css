@@ -710,3 +710,6 @@ a {
 :root[data-theme="light"] .number {
     color: rgba(30, 25, 19, 0.28);
 }
+.cv-download-link { display: inline-flex; align-items: center; gap: .6rem; }
+.cv-download-link svg { flex-shrink: 0; }
+.cv-file-format { font-family: monospace; font-size: .8em; opacity: .65; }
