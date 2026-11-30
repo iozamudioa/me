@@ -1,11 +1,13 @@
 steps:
   - name: build-cv
-    image: registry.ioza.dev/ci/latex:1.0.0
+    image: registry.ioza.dev/ci/latex:1.1.0
     pull: false
     commands:
       - make pdf
       - test -s dist/cv.pdf
       - pdfinfo dist/cv.pdf
+      - test -s dist/cv-en.pdf
+      - pdfinfo dist/cv-en.pdf
 
   - name: publish-me
     image: docker:cli
