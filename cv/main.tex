@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,xcolor,enumitem}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -10,15 +12,23 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
-\pagestyle{plain}
+\definecolor{graphite}{HTML}{18252E}
+\definecolor{slate}{HTML}{64748B}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small\color{slate}\ttfamily OLDAYR / PROFESSIONAL}
+\fancyfoot[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\cvicon}[1]{\makebox[1.5em][l]{\color{accent}#1}}
 \newcommand{\cvsection}[1]{\par\medskip{\color{accent}\large\bfseries #1}\par{\color{accent}\hrule}\smallskip}
 \newcommand{\role}[3]{\par\medskip\textbf{#1}\hfill{\small #2}\par\textit{#3}\par}
 \begin{document}
 {\color{accent}\ttfamily /oldayr/professional}\par
-{\Huge\bfseries Oldayr Zamudio}\par
+{\color{graphite}\Huge\bfseries OLDAYR ZAMUDIO}\par
 {\large Engineering Leadership \textbar{} Software Architecture}\par
-Mexico \textbar{} \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\par
-\href{https://oldayr.com}{oldayr.com} \textbar{} \href{https://mx.linkedin.com/in/irving-oldayr-zamudio-ameneyro}{LinkedIn} \textbar{} \href{https://github.com/iozamudioa}{GitHub}
+\faMapMarkerAlt\ Mexico \textbar{} \faEnvelope\ \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\par
+\faGlobe\ \href{https://oldayr.com}{oldayr.com} \textbar{} \faLinkedin\ \href{https://mx.linkedin.com/in/irving-oldayr-zamudio-ameneyro}{LinkedIn} \textbar{} \faGithub\ \href{https://github.com/iozamudioa}{GitHub}
 \ifdefined\EnglishCV
 \input{cv/locales/en}
 \else
