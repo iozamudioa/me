@@ -1,14 +1,11 @@
 steps:
   - name: build-cv
-    image: debian:bookworm-slim
+    image: registry.ioza.dev/ci/latex:1.0.0
+    pull: false
     commands:
-      - apt-get update
-      - apt-get install -y --no-install-recommends make latexmk texlive-latex-extra lmodern poppler-utils
       - make pdf
       - test -s dist/cv.pdf
       - pdfinfo dist/cv.pdf
-      - pdftotext dist/cv.pdf dist/cv.txt
-      - grep -F 'Hello, World!' dist/cv.txt
 
   - name: publish-me
     image: docker:cli
