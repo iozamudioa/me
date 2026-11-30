@@ -61,10 +61,10 @@
 \AddToHook{shipout/background}{%
   \begin{tikzpicture}[remember picture,overlay]
     \begin{scope}[shift={(current page.north east)},x=1mm,y=1mm]
-      \clip (-90,-43) rectangle (0,0);
+      \clip (-90,-90) rectangle (0,0);
       \foreach \col in {0,...,12}{%
-        \foreach \row in {0,...,4}{%
-          \pgfmathtruncatemacro{\distance}{\col+\row}
+        \foreach \row in {0,...,11}{%
+          \pgfmathtruncatemacro{\distance}{round(\col+1.1547*\row+0.57735*mod(\col,2))}
           \ifnum\distance<13
             \pgfmathsetmacro{\hx}{-6.75*\col}
             \pgfmathsetmacro{\hy}{-7.794*\row-3.897*mod(\col,2)}
