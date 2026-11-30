@@ -5,6 +5,8 @@
 \usepackage{lmodern,xcolor,enumitem}
 \usepackage{fontawesome5}
 \usepackage{fancyhdr}
+\usepackage{array,tabularx,booktabs,needspace}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -22,7 +24,21 @@
 \renewcommand{\footrulewidth}{0.3pt}
 \newcommand{\cvicon}[1]{\makebox[1.5em][l]{\color{accent}#1}}
 \newcommand{\cvsection}[1]{\par\medskip{\color{accent}\large\bfseries #1}\par{\color{accent}\hrule}\smallskip}
-\newcommand{\role}[3]{\par\medskip\textbf{#1}\hfill{\small #2}\par\textit{#3}\par}
+\newsavebox{\jobbox}
+\newenvironment{job}[3]{%
+  \par\noindent\begin{lrbox}{\jobbox}\begin{minipage}{\dimexpr\linewidth-2em\relax}
+  \textbf{#1}\hfill{\small #2}\par
+  \textit{#3}\par
+}{%
+  \par\end{minipage}\end{lrbox}%
+  \Needspace{\dimexpr\ht\jobbox+\dp\jobbox+6pt\relax}%
+  \noindent\begin{tikzpicture}[baseline=(jobtext.north)]
+    \node[anchor=north west,inner sep=0pt,outer sep=0pt] (jobtext) at (2em,0) {\usebox{\jobbox}};
+    \draw[accent!55,line width=.6pt] (0,-1pt) -- (0,{\dimexpr-\ht\jobbox-\dp\jobbox-6pt\relax});
+    \fill[accent] (0,-5pt) circle (2.5pt);
+  \end{tikzpicture}\par\vspace{2pt}%
+}
+\newcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[2pt]}
 \begin{document}
 {\color{accent}\ttfamily /oldayr/professional}\par
 {\color{graphite}\Huge\bfseries OLDAYR ZAMUDIO}\par
