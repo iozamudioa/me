@@ -30,10 +30,10 @@
 \newlength{\jobgap}
 \setlength{\jobgap}{2pt}
 \newcommand{\firstpageformat}{%
-  \setlength{\parskip}{4pt}%
-  \setlength{\jobgap}{5pt}%
-  \setlist[itemize]{leftmargin=*,itemsep=1pt,parsep=0pt,topsep=4pt}%
-  \renewcommand{\cvsection}[1]{\par\vspace{7pt}{\color{accent}\large\bfseries ##1}\par{\color{accent}\hrule}\vspace{5pt}}%
+  \setlength{\parskip}{2pt}%
+  \setlength{\jobgap}{2pt}%
+  \setlist[itemize]{leftmargin=*,itemsep=0pt,parsep=0pt,topsep=2pt}%
+  \renewcommand{\cvsection}[1]{\par\vspace{4pt}{\color{accent}\large\bfseries ##1}\par{\color{accent}\hrule}\vspace{3pt}}%
 }
 
 \newenvironment{job}[3]{%
@@ -58,14 +58,15 @@
 \begin{document}
 \begingroup
 \firstpageformat
+\setlength{\baselineskip}{11.5pt}
 {\color{accent}\ttfamily /oldayr/professional}\par
 \vspace{4pt}
 {\centering
-{\color{graphite}\fontsize{38}{42}\selectfont\bfseries OLDAYR ZAMUDIO}\par
+{\color{graphite}\fontsize{34}{37}\selectfont\bfseries OLDAYR ZAMUDIO}\par
 \vspace{3pt}
 {\Large Engineering Leadership \textbar{} Software Architecture}\par
 }
-\vspace{8pt}
+\vspace{4pt}
 {\small\noindent\faIcon{map-marker-alt}\ Mexico\hfill
 \faIcon{envelope}\ \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\hfill
 \faIcon{globe}\ \href{https://oldayr.com}{oldayr.com}\hfill
