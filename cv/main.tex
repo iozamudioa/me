@@ -54,6 +54,31 @@
 \else
 \hypersetup{pdftitle={Oldayr Zamudio - Curriculum profesional},pdfauthor={Oldayr Zamudio},pdfsubject={Liderazgo de ingenieria y arquitectura de software},pdfkeywords={Java, Spring Boot, liderazgo tecnico, arquitectura de software},pdflang={es-MX}}
 \fi
+
+% Subtle vector honeycomb in the upper-right page corner.
+\AddToHook{shipout/background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \begin{scope}[shift={(current page.north east)},x=1mm,y=1mm]
+      \clip (-48,-43) rectangle (0,0);
+      \foreach \col in {0,...,5}{%
+        \foreach \row in {0,...,4}{%
+          \pgfmathtruncatemacro{\distance}{\col+\row}
+          \ifnum\distance<7
+            \pgfmathsetmacro{\hx}{-6.75*\col}
+            \pgfmathsetmacro{\hy}{-7.794*\row-3.897*mod(\col,2)}
+            \pgfmathsetmacro{\alpha}{max(0.025,0.22-0.03*\distance)}
+            \begin{scope}[shift={(\hx,\hy)}]
+              \draw[accent,opacity=\alpha,line width=0.35pt]
+                (0:4.5mm) -- (60:4.5mm) -- (120:4.5mm) --
+                (180:4.5mm) -- (240:4.5mm) -- (300:4.5mm) -- cycle;
+            \end{scope}
+          \fi
+        }%
+      }%
+    \end{scope}
+  \end{tikzpicture}%
+}
+
 \begin{document}
 \begingroup
 \firstpageformat
