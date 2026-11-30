@@ -30,9 +30,9 @@
 \setlength{\jobgap}{2pt}
 \newcommand{\firstpageformat}{%
   \setlength{\parskip}{2pt}%
-  \setlength{\jobgap}{2pt}%
-  \setlist[itemize]{leftmargin=*,itemsep=0pt,parsep=0pt,topsep=2pt}%
-  \renewcommand{\cvsection}[1]{\par\vspace{4pt}{\color{accent}\large\bfseries ##1}\par{\color{accent}\hrule}\vspace{3pt}}%
+  \setlength{\jobgap}{4pt}%
+  \setlist[itemize]{leftmargin=*,itemsep=1pt,parsep=0pt,topsep=3pt}%
+  \renewcommand{\cvsection}[1]{\par\vspace{6pt}{\color{accent}\large\bfseries ##1}\par{\color{accent}\hrule}\vspace{5pt}}%
 }
 
 \newenvironment{job}[3]{%
@@ -82,7 +82,7 @@
 \begin{document}
 \begingroup
 \firstpageformat
-\setlength{\baselineskip}{11.5pt}
+\linespread{1.025}\selectfont
 {\color{accent}\ttfamily /oldayr/professional}\par
 \vspace{4pt}
 {\centering
