@@ -66,7 +66,6 @@ const i18n = {
         cv_intro: "Ya que invertiste parte de tu vida leyendo sobre mí, llévate algo útil.",
         cv_description: "Aquí tienes mi CV. Descárgalo, compártelo o mándaselo a alguien que necesite poner un poco de orden en su caos.",
         cv_note: "Dos páginas. Sin dependencias externas. El sarcasmo viene incluido.",
-        share_cv: "Compartir o abrir CV",
         download_cv: "Descargar CV"
     },
     en: {
@@ -134,7 +133,6 @@ const i18n = {
         cv_intro: "Since you spent part of your life reading about me, take something useful with you.",
         cv_description: "Here is my CV. Download it, share it, or send it to someone who needs a little order in their chaos.",
         cv_note: "Two pages. No external dependencies. Sarcasm included.",
-        share_cv: "Share or open CV",
         download_cv: "Download CV"
     }
 };
@@ -919,61 +917,16 @@ function translatePage(locale) {
     }
 }
 
-const cvFileCache = new Map();
-const cvMobileMedia = window.matchMedia("(pointer: coarse)");
-
-function isMobileCvDevice() {
-    return cvMobileMedia.matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-}
-
-function prepareCvFile(locale) {
-    if (!navigator.share || !navigator.canShare || cvFileCache.has(locale)) return;
-    const url = locale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
-    const entry = { file: null };
-    cvFileCache.set(locale, entry);
-    fetch(url).then(response => {
-        if (!response.ok) throw new Error("CV unavailable");
-        return response.blob();
-    }).then(blob => {
-        entry.file = new File([blob], `Oldayr-Zamudio-CV-${locale}.pdf`, { type: "application/pdf" });
-    }).catch(() => cvFileCache.delete(locale));
-}
-
 function configureCvLinks(locale, dict) {
-    const mobile = isMobileCvDevice();
-    const label = mobile ? dict.share_cv : dict.download_cv;
+    const filename = locale === "en" ? "OldayrZamudio-en.pdf" : "OldayrZamudio-es.pdf";
     document.querySelectorAll(".cv-download-link, .download-toggle").forEach(link => {
-        link.href = locale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
-        link.setAttribute("aria-label", label);
-        link.title = label;
-        if (link.classList.contains("cv-download-link")) link.textContent = label;
-        if (mobile) {
-            link.removeAttribute("download");
-            link.target = "_blank";
-            link.rel = "noopener";
-        } else {
-            link.download = `Oldayr-Zamudio-CV-${locale}.pdf`;
-            link.removeAttribute("target");
-        }
+        link.href = "/cv/" + filename;
+        link.download = filename;
+        link.setAttribute("aria-label", dict.download_cv);
+        link.title = dict.download_cv;
+        if (link.classList.contains("cv-download-link")) link.textContent = dict.download_cv;
     });
-    if (mobile) prepareCvFile(locale);
 }
-
-document.addEventListener("click", async event => {
-    const link = event.target.closest?.(".cv-download-link, .download-toggle");
-    if (!link || !isMobileCvDevice()) return;
-    const file = cvFileCache.get(currentLocale)?.file;
-    const payload = file ? { files: [file], title: "Oldayr Zamudio | CV" } : null;
-    if (!payload || !navigator.share || !navigator.canShare?.(payload)) return;
-    event.preventDefault();
-    try {
-        await navigator.share(payload);
-    } catch (error) {
-        if (error.name !== "AbortError") window.location.assign(link.href);
-    }
-});
-
-cvMobileMedia.addEventListener?.("change", () => configureCvLinks(currentLocale, i18n[currentLocale] || i18n.es));
 
 function createTopControls() {
     const controls = document.createElement("div");
@@ -1002,8 +955,8 @@ function createTopControls() {
 
     const downloadToggle = document.createElement("a");
     downloadToggle.className = "theme-toggle download-toggle";
-    downloadToggle.href = currentLocale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
-    downloadToggle.download = `Oldayr-Zamudio-CV-${currentLocale}.pdf`;
+    downloadToggle.href = currentLocale === "en" ? "/cv/OldayrZamudio-en.pdf" : "/cv/OldayrZamudio-es.pdf";
+    downloadToggle.download = `OldayrZamudio-${currentLocale}.pdf`;
     downloadToggle.style.cssText = "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;";
     downloadToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>';
     const downloadLabel = (i18n[currentLocale] || i18n.es).download_cv;
