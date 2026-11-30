@@ -66,8 +66,6 @@ const i18n = {
         cv_intro: "Ya que invertiste parte de tu vida leyendo sobre mí, llévate algo útil.",
         cv_description: "Aquí tienes mi CV. Descárgalo, compártelo o mándaselo a alguien que necesite poner un poco de orden en su caos.",
         cv_note: "Dos páginas. Sin dependencias externas. El sarcasmo viene incluido.",
-        cv_spanish: "↓ CV Español · PDF",
-        cv_english: "↓ CV English · PDF",
         download_cv: "Descargar CV"
     },
     en: {
@@ -135,8 +133,6 @@ const i18n = {
         cv_intro: "Since you spent part of your life reading about me, take something useful with you.",
         cv_description: "Here is my CV. Download it, share it, or send it to someone who needs a little order in their chaos.",
         cv_note: "Two pages. No external dependencies. Sarcasm included.",
-        cv_spanish: "↓ Spanish CV · PDF",
-        cv_english: "↓ English CV · PDF",
         download_cv: "Download CV"
     }
 };
@@ -906,6 +902,12 @@ function translatePage(locale) {
     if (themeToggle) {
         themeToggle.setAttribute("aria-label", dict.toggle_theme);
         themeToggle.title = dict.toggle_theme;
+    }
+
+    const cvDownloadLink = document.querySelector(".cv-download-link");
+    if (cvDownloadLink) {
+        cvDownloadLink.href = locale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
+        cvDownloadLink.download = `Oldayr-Zamudio-CV-${locale}.pdf`;
     }
 
     const downloadToggle = document.querySelector(".download-toggle");
