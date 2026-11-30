@@ -42,6 +42,7 @@ steps:
       - docker compose up -d --force-recreate --no-deps nginx
       - docker compose exec -T nginx nginx -t
       - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/cv.pdf
+      - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/cv-en.pdf
       - docker compose ps nginx
 
 when:

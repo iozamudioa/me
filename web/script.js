@@ -60,7 +60,8 @@ const i18n = {
         mute_sound: "Silenciar sonido",
         unmute_sound: "Activar sonido",
         toggle_language: "Cambiar idioma",
-        toggle_theme: "Cambiar tema"
+        toggle_theme: "Cambiar tema",
+        download_cv: "Descargar CV"
     },
     en: {
         meta_title: "OLDAYR | Backend Engineer",
@@ -121,7 +122,8 @@ const i18n = {
         mute_sound: "Mute sound",
         unmute_sound: "Unmute sound",
         toggle_language: "Switch language",
-        toggle_theme: "Switch theme"
+        toggle_theme: "Switch theme",
+        download_cv: "Download CV"
     }
 };
 
@@ -892,6 +894,14 @@ function translatePage(locale) {
         themeToggle.title = dict.toggle_theme;
     }
 
+    const downloadToggle = document.querySelector(".download-toggle");
+    if (downloadToggle) {
+        downloadToggle.setAttribute("aria-label", dict.download_cv);
+        downloadToggle.title = dict.download_cv;
+        downloadToggle.href = locale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
+        downloadToggle.download = `Oldayr-Zamudio-CV-${locale}.pdf`;
+    }
+
     updateMuteToggle();
 
     if (cachedSections.length > 0) {
@@ -928,9 +938,20 @@ function createTopControls() {
 
     themeToggle.addEventListener("click", toggleTheme);
 
+    const downloadToggle = document.createElement("a");
+    downloadToggle.className = "theme-toggle download-toggle";
+    downloadToggle.href = currentLocale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
+    downloadToggle.download = `Oldayr-Zamudio-CV-${currentLocale}.pdf`;
+    downloadToggle.style.cssText = "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;";
+    downloadToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>';
+    const downloadLabel = (i18n[currentLocale] || i18n.es).download_cv;
+    downloadToggle.setAttribute("aria-label", downloadLabel);
+    downloadToggle.title = downloadLabel;
+
     controls.appendChild(muteToggle);
     controls.appendChild(langToggle);
     controls.appendChild(themeToggle);
+    controls.appendChild(downloadToggle);
     document.body.appendChild(controls);
 
     updateMuteToggle();
