@@ -61,6 +61,13 @@ const i18n = {
         unmute_sound: "Activar sonido",
         toggle_language: "Cambiar idioma",
         toggle_theme: "Cambiar tema",
+        cv_eyebrow: "CV",
+        cv_title: "¿Llegaste hasta aquí?",
+        cv_intro: "Ya que invertiste parte de tu vida leyendo sobre mí, llévate algo útil.",
+        cv_description: "Aquí tienes mi CV. Descárgalo, compártelo o mándaselo a alguien que necesite poner un poco de orden en su caos.",
+        cv_note: "Dos páginas. Sin dependencias externas. El sarcasmo viene incluido.",
+        cv_spanish: "↓ CV Español · PDF",
+        cv_english: "↓ CV English · PDF",
         download_cv: "Descargar CV"
     },
     en: {
@@ -123,6 +130,13 @@ const i18n = {
         unmute_sound: "Unmute sound",
         toggle_language: "Switch language",
         toggle_theme: "Switch theme",
+        cv_eyebrow: "CV",
+        cv_title: "Made it this far?",
+        cv_intro: "Since you spent part of your life reading about me, take something useful with you.",
+        cv_description: "Here is my CV. Download it, share it, or send it to someone who needs a little order in their chaos.",
+        cv_note: "Two pages. No external dependencies. Sarcasm included.",
+        cv_spanish: "↓ Spanish CV · PDF",
+        cv_english: "↓ English CV · PDF",
         download_cv: "Download CV"
     }
 };
