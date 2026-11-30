@@ -85,6 +85,31 @@
         }%
       }%
     \end{scope}
+    \begin{scope}[shift={(current page.south west)},x=-1mm,y=-1mm]
+      \clip (-90,-90) rectangle (0,0);
+      \foreach \col in {0,...,12}{%
+        \foreach \row in {0,...,11}{%
+          \pgfmathtruncatemacro{\distance}{round(\col+1.1547*\row+0.57735*mod(\col,2))}
+          \ifnum\distance<13
+            \pgfmathsetmacro{\hx}{-6.75*\col}
+            \pgfmathsetmacro{\hy}{-7.794*\row-3.897*mod(\col,2)}
+            \pgfmathsetmacro{\alpha}{max(0.015,0.22-0.017*\distance)}
+            \begin{scope}[shift={(\hx,\hy)}]
+              \pgfmathtruncatemacro{\filledcell}{mod(3*\col+2*\row,7)}
+              \pgfmathsetmacro{\fillalpha}{0.48*\alpha}
+              \ifnum\filledcell<2
+                \fill[accent,opacity=\fillalpha]
+                  (0:4.5mm) -- (60:4.5mm) -- (120:4.5mm) --
+                  (180:4.5mm) -- (240:4.5mm) -- (300:4.5mm) -- cycle;
+              \fi
+              \draw[accent,opacity=\alpha,line width=0.35pt]
+                (0:4.5mm) -- (60:4.5mm) -- (120:4.5mm) --
+                (180:4.5mm) -- (240:4.5mm) -- (300:4.5mm) -- cycle;
+            \end{scope}
+          \fi
+        }%
+      }%
+    \end{scope}
   \end{tikzpicture}%
 }
 
