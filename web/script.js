@@ -898,6 +898,8 @@ function translatePage(locale) {
     if (downloadToggle) {
         downloadToggle.setAttribute("aria-label", dict.download_cv);
         downloadToggle.title = dict.download_cv;
+        downloadToggle.href = locale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
+        downloadToggle.download = `Oldayr-Zamudio-CV-${locale}.pdf`;
     }
 
     updateMuteToggle();
@@ -938,8 +940,8 @@ function createTopControls() {
 
     const downloadToggle = document.createElement("a");
     downloadToggle.className = "theme-toggle download-toggle";
-    downloadToggle.href = "/cv/cv.pdf";
-    downloadToggle.download = "Oldayr-Zamudio-CV.pdf";
+    downloadToggle.href = currentLocale === "en" ? "/cv/cv-en.pdf" : "/cv/cv.pdf";
+    downloadToggle.download = `Oldayr-Zamudio-CV-${currentLocale}.pdf`;
     downloadToggle.style.cssText = "display:inline-flex;align-items:center;justify-content:center;text-decoration:none;";
     downloadToggle.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>';
     const downloadLabel = (i18n[currentLocale] || i18n.es).download_cv;

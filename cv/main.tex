@@ -1,9 +1,27 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,xcolor,enumitem}
 \usepackage[hidelinks]{hyperref}
-\pagestyle{empty}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{accent}{HTML}{365661}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\pagestyle{plain}
+\newcommand{\cvsection}[1]{\par\medskip{\color{accent}\large\bfseries #1}\par{\color{accent}\hrule}\smallskip}
+\newcommand{\role}[3]{\par\medskip\textbf{#1}\hfill{\small #2}\par\textit{#3}\par}
 \begin{document}
-\input{cv/sections/profile}
+{\color{accent}\ttfamily /oldayr/professional}\par
+{\Huge\bfseries Oldayr Zamudio}\par
+{\large Engineering Leadership \textbar{} Software Architecture}\par
+Mexico \textbar{} \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\par
+\href{https://oldayr.com}{oldayr.com} \textbar{} \href{https://mx.linkedin.com/in/irving-oldayr-zamudio-ameneyro}{LinkedIn} \textbar{} \href{https://github.com/iozamudioa}{GitHub}
+\ifdefined\EnglishCV
+\input{cv/locales/en}
+\else
+\input{cv/locales/es}
+\fi
 \end{document}
