@@ -25,9 +25,18 @@
 \newcommand{\cvicon}[1]{\makebox[1.5em][l]{\color{accent}#1}}
 \newcommand{\cvsection}[1]{\par\smallskip{\color{accent}\large\bfseries #1}\par{\color{accent}\hrule}\vspace{3pt}}
 \newsavebox{\jobbox}
+\newlength{\jobgap}
+\setlength{\jobgap}{2pt}
+\newcommand{\firstpageformat}{%
+  \setlength{\parskip}{4pt}%
+  \setlength{\jobgap}{7pt}%
+  \setlist[itemize]{leftmargin=*,itemsep=1pt,parsep=0pt,topsep=4pt}%
+  \renewcommand{\cvsection}[1]{\par\vspace{7pt}{\color{accent}\large\bfseries ##1}\par{\color{accent}\hrule}\vspace{5pt}}%
+}
+
 \newenvironment{job}[3]{%
   \par\noindent\begin{lrbox}{\jobbox}\begin{minipage}{\dimexpr\linewidth-2em\relax}
-  \textbf{#1}\hfill{\small #2}\par
+  {\large\textbf{#1}}\hfill{\small #2}\par
   \textit{#3}\par
 }{%
   \par\end{minipage}\end{lrbox}%
@@ -36,15 +45,23 @@
     \node[anchor=north west,inner sep=0pt,outer sep=0pt] (jobtext) at (2em,0) {\usebox{\jobbox}};
     \draw[accent!55,line width=.6pt] (0,-1pt) -- (0,{\dimexpr-\ht\jobbox-\dp\jobbox-6pt\relax});
     \fill[accent] (0,-5pt) circle (2.5pt);
-  \end{tikzpicture}\par\vspace{2pt}%
+  \end{tikzpicture}\par\vspace{\jobgap}%
 }
 \newcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[1pt]}
 \begin{document}
+\begingroup
+\firstpageformat
 {\color{accent}\ttfamily /oldayr/professional}\par
-{\color{graphite}\Huge\bfseries OLDAYR ZAMUDIO}\par
-{\large Engineering Leadership \textbar{} Software Architecture}\par
-\faIcon{map-marker-alt}\ Mexico \textbar{} \faIcon{envelope}\ \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\par
-\faIcon{globe}\ \href{https://oldayr.com}{oldayr.com} \textbar{} \faIcon{linkedin}\ \href{https://mx.linkedin.com/in/irving-oldayr-zamudio-ameneyro}{LinkedIn} \textbar{} \faIcon{github}\ \href{https://github.com/iozamudioa}{GitHub}
+\vspace{4pt}
+{\color{graphite}\fontsize{36}{40}\selectfont\bfseries OLDAYR ZAMUDIO}\par
+{\Large Engineering Leadership \textbar{} Software Architecture}\par
+\vspace{5pt}
+\noindent\faIcon{map-marker-alt}\ Mexico\hfill
+\faIcon{envelope}\ \href{mailto:irving.oldayr.za@gmail.com}{irving.oldayr.za@gmail.com}\hfill
+\faIcon{globe}\ \href{https://oldayr.com}{oldayr.com}\hfill
+\faIcon{linkedin}\ \href{https://mx.linkedin.com/in/irving-oldayr-zamudio-ameneyro}{LinkedIn}\hfill
+\faIcon{github}\ \href{https://github.com/iozamudioa}{GitHub}\par
+\vspace{4pt}
 \ifdefined\EnglishCV
 \input{cv/locales/en}
 \else
