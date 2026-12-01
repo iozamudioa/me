@@ -2,6 +2,19 @@
 
 const i18n = {
     es: {
+        projects_title: "Construidos, no solo imaginados.",
+        projects_intro: "Proyectos de ingeniería independientes, de la arquitectura al software funcional.",
+        project_details: "Explorar proyecto",
+        project_source: "Código fuente",
+        project_back: "Todos los proyectos",
+        kingdom_subtitle: "Seguridad e integración de aplicaciones",
+        kingdom_description: "Bastion centraliza autenticación, autorización y rutas dinámicas. Emissary registra servicios mediante manifiestos y heartbeats; los contratos compartidos desacoplan las aplicaciones de la infraestructura de seguridad.",
+        fueler_subtitle: "Gestión de combustible",
+        fueler_description: "Aplicación móvil y API para registrar cargas, vehículos, operadores y estaciones. Calcula costos y rendimiento; utiliza arquitectura hexagonal, aislamiento por cliente y aprobación de dispositivos.",
+        taskmanager_subtitle: "Gestión de tareas",
+        taskmanager_description: "Organiza tareas por hogar y miembro, con recurrencia, generación automática, evidencia fotográfica y puntos. Integra una API REST con una interfaz Angular y Signals.",
+        raven_subtitle: "Eventos, automatización y notificaciones",
+        raven_description: "Motor que separa eventos, reglas, plantillas y canales de entrega. Utiliza SpEL, AOP y ejecución asíncrona, con integraciones HTTP y WebSocket mediante STOMP.",
         meta_title: "OLDAYR | Ingeniero Backend",
         identity_eyebrow: "Identidad",
         identity_description: "Ingeniero backend. Arquitecto de sistemas. Líder de ingeniería. Curioso por naturaleza.",
@@ -82,6 +95,19 @@ const i18n = {
         download_cv: "Descargar CV"
     },
     en: {
+        projects_title: "Built, not just imagined.",
+        projects_intro: "Independent engineering projects, from architecture to working software.",
+        project_details: "Explore project",
+        project_source: "Source code",
+        project_back: "All projects",
+        kingdom_subtitle: "Application security and integration",
+        kingdom_description: "Bastion centralizes authentication, authorization and dynamic routing. Emissary registers services through manifests and heartbeats; shared contracts decouple applications from security infrastructure.",
+        fueler_subtitle: "Fuel management",
+        fueler_description: "Mobile app and API for fuel purchases, vehicles, operators and stations. Calculates costs and efficiency, with hexagonal architecture, tenant isolation and device approval.",
+        taskmanager_subtitle: "Task management",
+        taskmanager_description: "Organizes tasks by household and member, with recurrence, automatic generation, photographic evidence and points. Integrates a REST API with an Angular and Signals interface.",
+        raven_subtitle: "Events, automation and notifications",
+        raven_description: "Engine separating events, rules, templates and delivery channels. Uses SpEL, AOP and asynchronous execution, with HTTP and WebSocket integrations via STOMP.",
         meta_title: "OLDAYR | Backend Engineer",
         identity_eyebrow: "Identity",
         identity_description: "Backend engineer. Systems architect. Engineering leader. Naturally curious.",
@@ -172,10 +198,7 @@ const themeColors = {
     light: "#f5f0e6"
 };
 const supportedLocales = ["es", "en"];
-const initialPathname = window.location.pathname;
-const basePath = initialPathname.endsWith("/")
-    ? initialPathname
-    : initialPathname.replace(/\/[^/]*$/, "/");
+const basePath = "/";
 let cachedSections = [];
 let activeSectionRoute = "";
 const eyebrowTypingTimers = new WeakMap();
@@ -610,7 +633,7 @@ function updateSectionRoutes() {
     const used = new Set();
 
     cachedSections.forEach((section, index) => {
-        const explicitRoute = slugify(section.dataset.route || "");
+        const explicitRoute = (section.dataset.route || "").split("/").map(slugify).join("/");
         const base = explicitRoute || `section-${index + 1}`;
         let route = base;
         let suffix = 2;
@@ -801,7 +824,7 @@ function updateRouteIndicator(section) {
     }
 
     const route = section.dataset.route || "";
-    const path = `${basePath}${encodeURIComponent(route)}`.replace(/\/+/g, "/");
+    const path = `${basePath}${route.split("/").map(encodeURIComponent).join("/")}`.replace(/\/+/g, "/");
     const nextUrl = `${path}${window.location.search}`;
 
     if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
@@ -828,14 +851,13 @@ function getRouteFromUrl() {
             .replace(/^\/+|\/+$/g, "");
 
         if (relative && relative.toLowerCase() !== "index.html") {
-            const segment = relative.split("/")[0];
-            return slugify(decodeURIComponent(segment));
+            return relative.split("/").map(segment => slugify(decodeURIComponent(segment))).join("/");
         }
     }
 
     const hashMatch = window.location.hash.match(/^#\/(.+)$/);
     if (hashMatch) {
-        return slugify(decodeURIComponent(hashMatch[1]));
+        return hashMatch[1].split("/").map(segment => slugify(decodeURIComponent(segment))).join("/");
     }
 
     return null;
