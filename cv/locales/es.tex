@@ -2,8 +2,9 @@
 \cvsection{\cvicon{\faIcon{briefcase}}Experiencia profesional}
 \begin{job}{GFT | Santander}{2022 -- Actualidad}{Backend Developer Manager (2026 -- actualidad)\\ Tech Lead Java (2022 -- 2026)}
 \begin{itemize}
-\item Liderazgo backend en inversiones y trading; diseño de integraciones bancarias y servicios para la WebApp móvil.
-\item Dirección de iniciativas de notificaciones masivas y procesamiento batch y reactivo a escala de millones de registros.
+\item Smart Notifications: procesamiento masivo batch y reactivo a escala de millones de registros.
+\item PagoNxt: implementación de procesos batch para core bancario con múltiples bases de datos.
+\item Inversiones y trading: liderazgo backend e integraciones bancarias para la WebApp móvil.
 \item Gestión de equipos, entrevistas, desempeño, entregables, vulnerabilidades y deuda técnica; coordinación con Product Owners.
 \item Java, Spring Boot, Spring Batch, Oracle, MongoDB, Kafka, Jenkins y OpenShift.
 \end{itemize}
@@ -34,14 +35,15 @@ Diseño desde cero de inventarios PEPS con Android y Java Swing, digitalizando m
 \renewcommand{\cvsection}[1]{\par\vspace{7pt}{\color{accent}\large\bfseries #1}\par\vspace{3pt}{\color{accent}\hrule}\vspace{5pt}}
 \renewcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[4pt]}
 
-\cvsection{\cvicon{\faIcon{code}}Proyectos independientes}
-Soluciones de autoría propia que materializan mi experiencia profesional en desarrollo, arquitectura e integración de sistemas.\par
+\cvsection{\cvicon{\faIcon{code}}Portafolio de ingeniería}
+Soluciones de autoría propia que materializan mi experiencia profesional, desde el diseño arquitectónico hasta la implementación e integración de productos de software.\par
 \begin{tabularx}{\linewidth}{@{}X X@{}}
-\begin{minipage}[t]{\linewidth}\raggedright {\color{accent}\cvicon{\faIcon{gas-pump}}\textbf{Fueler}}\par Gestión de combustible, arquitectura hexagonal, multi-tenancy, Spring Boot, MongoDB y Flutter.\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright {\color{accent}\cvicon{\faIcon{tasks}}\textbf{TaskManager}}\par Gestión de tareas, automatización y gamificación; Spring Boot, PostgreSQL y Angular.\end{minipage}\\[7pt]
-\begin{minipage}[t]{\linewidth}\raggedright {\color{accent}\cvicon{\faIcon{shield-alt}}\textbf{Kingdom}}\par Plataforma de seguridad, gateway reactivo, control de acceso y registro de servicios.\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright {\color{accent}\cvicon{\faIcon{bell}}\textbf{Raven}}\par Plataforma de eventos y notificaciones; SpEL, AOP, despacho asíncrono e integración multicanal.\end{minipage}\\
+\portfolioitem{gas-pump}{Fueler}{Plataforma de gestión de combustible con aplicación móvil, API REST, aislamiento multi-tenant, control de dispositivos y análisis de consumo.}{Flutter, Spring Boot, MongoDB} & \portfolioitem{tasks}{TaskManager}{Plataforma full-stack de gestión de tareas, automatización de recurrencias, asignaciones, evidencias y gamificación.}{Angular, Spring Boot, PostgreSQL}\\[12pt]
+\portfolioitem{shield-alt}{Kingdom}{Plataforma centralizada de seguridad, autenticación, autorización, registro de servicios y enrutamiento dinámico de aplicaciones.}{Spring Cloud Gateway, WebFlux} & \portfolioitem{bell}{Raven}{Plataforma orientada a eventos con motor configurable de notificaciones, políticas de entrega, procesamiento asíncrono e integración multicanal.}{Spring AOP, SpEL, MongoDB}\\
 \end{tabularx}\par
 
 \input{cv/shared/es/leadership}
+\clearpage
 \input{cv/shared/es/skills}
 \input{cv/shared/es/education}
 \input{cv/shared/es/personal}
