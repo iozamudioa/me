@@ -1,3 +1,21 @@
+\ifdefined\FullCV
+\par\Needspace{7\baselineskip}
+\cvsection{\cvicon{\faIcon{layer-group}}Competencias técnicas}
+\begingroup
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{\dimexpr.72\linewidth-2\tabcolsep\relax}@{}}
+\skillrow{\faIcon{code}}{Backend}{Java 7--21, Spring Boot, Spring Framework, Spring Batch, Spring Cloud, WebFlux, Spring Cloud Gateway, Spring Security, JPA, Hibernate, JSF, PrimeFaces, RichFaces.}
+\skillrow{\faIcon{project-diagram}}{Arquitectura}{Microservicios, arquitectura hexagonal, Clean Architecture, DDD, SOLID, eventos, REST, programación reactiva, API Gateway, batch.}
+\skillrow{\faIcon{database}}{Datos e integración}{Oracle, MongoDB, MySQL, SQL Server, PostgreSQL, IBM DB2, MinIO/S3, SQL, PL/SQL, Kafka, RabbitMQ, webhooks, SMTP, APIs externas, procesamiento asíncrono.}
+\skillrow{\faIcon{server}}{DevOps y seguridad}{Docker, Compose, Swarm, OpenShift, Jenkins, Linux, Nginx, Docker Registry, GCP, Keycloak, OAuth 2.0, OIDC, JWT, TLS, SSO.}
+\skillrow{\faIcon{tools}}{Herramientas y calidad}{Git, GitHub, Maven, Gradle, JUnit, Mockito, SonarQube, Postman, OpenAPI, Jira, Confluence, Bash.}
+\skillrow{\faIcon{mobile-alt}}{Frontend y móvil}{JavaScript, Dart, Angular, HTML5, CSS3, Bootstrap, Flutter, Android.}
+\skillrow{\faIcon{users}}{Gestión}{Scrum, Agile, roadmaps técnicos, revisión de código, deuda técnica e ingeniería de requerimientos.}
+\end{longtable}
+\endgroup
+\else
 \cvsection{\cvicon{\faIcon{layer-group}}Competencias técnicas}
 \begingroup
 \renewcommand{\arraystretch}{1.15}
@@ -11,3 +29,4 @@
 \skillrow{\faIcon{users}}{Gestión}{Scrum, Agile, roadmaps técnicos, revisión de código, deuda técnica e ingeniería de requerimientos.}
 \end{tabularx}
 \endgroup
+\fi
