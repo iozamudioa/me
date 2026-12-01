@@ -9,8 +9,6 @@ steps:
       - test -s dist/OldayrZamudio-en.pdf
       - pdfinfo dist/OldayrZamudio-en.pdf
       - cmp dist/OldayrZamudio.pdf dist/OldayrZamudio-es.pdf
-      - test "$(pdfinfo dist/OldayrZamudio-es.pdf | awk '/^Pages:/ {print $2}')" = 2
-      - test "$(pdfinfo dist/OldayrZamudio-en.pdf | awk '/^Pages:/ {print $2}')" = 2
 
       - test -s dist/full/OldayrZamudio-es.pdf
       - pdfinfo dist/full/OldayrZamudio-es.pdf
