@@ -53,7 +53,15 @@ Self-developed solutions that embody my professional experience, from architectu
 \fulltechnologies{\textbf{Technologies:} Java 17, Spring Boot, Spring AOP, AspectJ, SpEL, MongoDB, REST, WebSocket, STOMP, Maven.}
 
 \par
-\Needspace{8\baselineskip}
+\begingroup
+\setlength{\parskip}{1pt}
+\linespread{0.96}\selectfont
+\renewcommand{\cvsection}[1]{\par\vspace{4pt}{\color{accent}\large\bfseries #1}\par\vspace{3pt}{\color{accent}\hrule}\vspace{5pt}}
+\renewcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[1pt]}
 \input{cv/shared/en/leadership}
 \input{cv/shared/en/skills}
+\par\noindent
+\begin{minipage}{\linewidth}
 \input{cv/shared/en/personal}
+\end{minipage}\par
+\endgroup
