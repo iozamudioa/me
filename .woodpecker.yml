@@ -12,6 +12,14 @@ steps:
       - test "$(pdfinfo dist/OldayrZamudio-es.pdf | awk '/^Pages:/ {print $2}')" = 2
       - test "$(pdfinfo dist/OldayrZamudio-en.pdf | awk '/^Pages:/ {print $2}')" = 2
 
+      - test -s dist/full/OldayrZamudio-es.pdf
+      - pdfinfo dist/full/OldayrZamudio-es.pdf
+      - test "$(pdfinfo dist/full/OldayrZamudio-es.pdf | awk '/^Pages:/ {print $2}')" -gt 2
+
+      - test -s dist/full/OldayrZamudio-en.pdf
+      - pdfinfo dist/full/OldayrZamudio-en.pdf
+      - test "$(pdfinfo dist/full/OldayrZamudio-en.pdf | awk '/^Pages:/ {print $2}')" -gt 2
+
   - name: publish-me
     image: docker:cli
     environment:
@@ -47,6 +55,8 @@ steps:
       - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/OldayrZamudio-es.pdf
       - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/OldayrZamudio-en.pdf
       - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/OldayrZamudio.pdf
+      - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/full/OldayrZamudio-es.pdf
+      - docker compose exec -T nginx test -s /usr/share/nginx/html/cv/full/OldayrZamudio-en.pdf
       - docker compose ps nginx
 
 when:

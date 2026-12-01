@@ -69,8 +69,9 @@ const i18n = {
         cv_title: "¿Llegaste hasta aquí?",
         cv_intro: "Ya que invertiste parte de tu vida leyendo sobre mí, llévate algo útil.",
         cv_description: "Aquí tienes mi CV. Descárgalo, compártelo o mándaselo a alguien que necesite poner un poco de orden en su caos.",
-        cv_note: "Dos páginas. Sin dependencias externas. El sarcasmo viene incluido.",
-        cv_action: "Llévate una copia",
+        cv_note: "Dos ediciones. Sin dependencias externas. El sarcasmo viene incluido.",
+        cv_action: "CV Summary",
+        cv_full_action: "CV Full",
         evidence_gft: "Inversiones, integraciones bancarias y notificaciones masivas.",
         evidence_seg: "Emergencias 911, Avaya, WebSockets e interoperabilidad C5i/C4.",
         evidence_col: "Millones de estados de cuenta, cobranza omnicanal y billetera digital.",
@@ -148,8 +149,9 @@ const i18n = {
         cv_title: "Made it this far?",
         cv_intro: "Since you spent part of your life reading about me, take something useful with you.",
         cv_description: "Here is my CV. Download it, share it, or send it to someone who needs a little order in their chaos.",
-        cv_note: "Two pages. No external dependencies. Sarcasm included.",
-        cv_action: "Take a copy",
+        cv_note: "Two editions. No external dependencies. Sarcasm included.",
+        cv_action: "CV Summary",
+        cv_full_action: "CV Full",
         evidence_gft: "Investments, banking integrations and bulk notifications.",
         evidence_seg: "911 emergency systems, Avaya, WebSockets and C5i/C4 interoperability.",
         evidence_col: "Millions of statements, omnichannel collections and a digital wallet.",
@@ -944,11 +946,12 @@ function translatePage(locale) {
 function configureCvLinks(locale, dict) {
     const filename = locale === "en" ? "OldayrZamudio-en.pdf" : "OldayrZamudio-es.pdf";
     document.querySelectorAll(".cv-download-link, .download-toggle").forEach(link => {
-        link.href = "/cv/" + filename;
+        const full = link.dataset.cv === "full";
+        link.href = (full ? "/cv/full/" : "/cv/") + filename;
         link.download = filename;
-        link.setAttribute("aria-label", dict.download_cv);
-        link.title = dict.download_cv;
-        if (link.classList.contains("cv-download-link")) link.querySelector("[data-i18n=cv_action]").textContent = dict.cv_action;
+        const label = link.classList.contains("cv-download-link") ? (full ? dict.cv_full_action : dict.cv_action) : dict.download_cv;
+        link.setAttribute("aria-label", label);
+        link.title = label;
     });
 }
 
