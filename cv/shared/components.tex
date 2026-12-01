@@ -25,17 +25,24 @@
 }
 \newcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[1pt]}
 
-% Full timeline: independently breakable blocks, sharing the Summary node and line style.
+% Full timeline: fixed-width rail and independently breakable project blocks.
 \newcommand{\fulltimelineblock}[2]{%
-  \par\noindent\begin{lrbox}{\jobbox}\begin{minipage}{\dimexpr\linewidth-2em\relax}
+  \par\nointerlineskip
+  \begin{lrbox}{\jobbox}\begin{minipage}[t]{\dimexpr\linewidth-2em\relax}
   #2\par
+  \vspace{5pt}%
   \end{minipage}\end{lrbox}%
-  \Needspace{\dimexpr\ht\jobbox+\dp\jobbox+4pt\relax}%
-  \noindent\begin{tikzpicture}[baseline=(jobtext.north)]
-    \node[anchor=north west,inner sep=0pt,outer sep=0pt] (jobtext) at (2em,0) {\usebox{\jobbox}};
-    \draw[accent!55,line width=.6pt] (0,2pt) -- (0,{\dimexpr-\ht\jobbox-\dp\jobbox-7pt\relax});
-    \ifnum#1=1\fill[accent] (0,-5pt) circle (2.5pt);\fi
-  \end{tikzpicture}\par
+  \Needspace{\dimexpr\ht\jobbox+\dp\jobbox\relax}%
+  \nointerlineskip
+  \noindent\hbox to \linewidth{%
+    \begin{tikzpicture}[baseline=(jobtext.north)]
+      \path[use as bounding box] (0,0) rectangle (\linewidth,{-\ht\jobbox-\dp\jobbox});
+      \node[anchor=north west,inner sep=0pt,outer sep=0pt] (jobtext) at (2em,0) {\usebox{\jobbox}};
+      \draw[accent!55,line width=.6pt] (.25em,0) -- (.25em,{-\ht\jobbox-\dp\jobbox});
+      \ifnum#1=1\fill[accent] (.25em,-5pt) circle (2.5pt);\fi
+    \end{tikzpicture}\hss
+  }\par
+  \nointerlineskip
 }
 \newcommand{\fullrole}[3]{%
   \par\Needspace{10\baselineskip}%
