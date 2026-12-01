@@ -1,3 +1,5 @@
+\setlength{\parskip}{2pt}
+\linespread{1.02}\selectfont
 \input{cv/shared/es/profile}
 \input{cv/shared/es/education}
 \cvsection{\cvicon{\faIcon{briefcase}}Experiencia profesional y proyectos}
@@ -26,6 +28,7 @@
 \fullproject{Gestión interna de tiempos}{Migración de un sistema de .NET a Java para el registro de tiempos y asignaciones de empleados, con información utilizada como insumo de nómina.\par El objetivo funcional era mantener el registro de las actividades y asignaciones del personal dentro de una plataforma desarrollada en Java. La información registrada tenía una finalidad administrativa al servir como entrada para los procesos de nómina. Mi participación en la migración me permitió trabajar con funcionalidades existentes y trasladarlas a un entorno tecnológico diferente conservando su propósito operativo.}
 \fullproject{Karpay: CEP}{Desarrollo del módulo CEP, integración con SPEI, interfaces administrativas y gestión de certificados en Java. Consolidación de prácticas de Clean Code, OWASP, Scrum, reuniones diarias y revisiones de código.\par El módulo estaba relacionado con los comprobantes electrónicos de pago y su integración con SPEI. Mi participación comprendió funcionalidades administrativas y el manejo de certificados dentro de la aplicación Java. En esta etapa también adquirí experiencia trabajando bajo prácticas de desarrollo colaborativo, revisión de código y criterios de calidad y seguridad aplicados al software.}
 \fulltechnologies{\textbf{Tecnologías:} Java, JSF, RichFaces, Oracle, JBoss, HTML5, Bootstrap, JavaScript, Apache POI, MVC.}
+\par\Needspace{12\baselineskip}
 \fullrole{Impresora y Editora Xalco}{2014 -- 2016}{Desarrollador Java}
 \fullproject{Digitalización de inventarios}{Primer empleo profesional durante los estudios universitarios. El almacén registraba manualmente entradas y salidas de rollos de papel e insumos mediante vales, dificultando su localización. Diseño desde cero de un sistema de inventarios con método PEPS (primeras entradas, primeras salidas), aplicación móvil Android para registro de movimientos y aplicación de escritorio Java Swing para consultas y reportería. Ambas aplicaciones compartían una base de datos en el almacén. La digitalización facilitó el control de existencias y la localización de materiales.\par La solución abordó un problema concreto del almacén: sustituir el registro en papel por un sistema que permitiera consultar los movimientos y localizar los materiales con mayor facilidad. La aplicación móvil se orientó al registro de operaciones en el almacén, mientras que la aplicación de escritorio proporcionaba las consultas y reportes administrativos. El uso de una base compartida permitía que ambos componentes trabajaran sobre la misma información. Esta primera experiencia me permitió participar en el ciclo de construcción de una solución desde la identificación del problema hasta su utilización operativa.}
 \fulltechnologies{\textbf{Tecnologías:} Java, Android, Java Swing, FIFO.}
@@ -34,6 +37,7 @@
 \par\Needspace{20\baselineskip}
 \cvsection{\cvicon{\faIcon{code}}Portafolio de ingeniería}
 Soluciones de autoría propia que materializan mi experiencia profesional, desde el diseño arquitectónico hasta la implementación e integración de productos de software.\par
+\par\vspace{8pt}
 \fullrole{\cvicon{\faIcon{gas-pump}}Fueler}{}{Solución de gestión de combustible}
 \fullproject{Aplicación móvil y API}{Diseño de una solución para registrar cargas de combustible y administrar vehículos, operadores y gasolineras. La solución integra una aplicación móvil Flutter y un backend REST desarrollado con Java y Spring Boot. El backend incorpora consultas paginadas, cálculo de importe y rendimiento, sugerencia del último precio registrado y corrección de cargas con historial y control de versión.}
 \fullproject{Arquitectura y seguridad}{Implementación de arquitectura hexagonal con puertos y adaptadores, persistencia MongoDB y aislamiento multi-tenant por cliente. Registro y autorización administrativa de dispositivos, autenticación mediante tokens almacenados como hash e idempotencia mediante identificadores de solicitud. Documentación OpenAPI y empaquetado Docker.}
@@ -57,7 +61,15 @@ Soluciones de autoría propia que materializan mi experiencia profesional, desde
 \fulltechnologies{\href{https://github.com/iozamudioa/cctv-api}{\faIcon{github}\enspace https://github.com/iozamudioa/cctv-api}}
 
 \par
-\Needspace{8\baselineskip}
+\begingroup
+\setlength{\parskip}{1pt}
+\linespread{0.96}\selectfont
+\renewcommand{\cvsection}[1]{\par\vspace{4pt}{\color{accent}\large\bfseries #1}\par\vspace{3pt}{\color{accent}\hrule}\vspace{5pt}}
+\renewcommand{\skillrow}[3]{\cvicon{#1}\textbf{#2} & #3\\\addlinespace[1pt]}
 \input{cv/shared/es/leadership}
 \input{cv/shared/es/skills}
+\par\noindent
+\begin{minipage}{\linewidth}
 \input{cv/shared/es/personal}
+\end{minipage}\par
+\endgroup
